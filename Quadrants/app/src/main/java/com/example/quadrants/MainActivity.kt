@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -16,7 +17,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.ModifierLocalBeyondBoundsLayout
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -24,6 +24,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.quadrants.ui.theme.QuadrantsTheme
+
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -44,7 +45,36 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun QuadrantMain(){
-
+    Column(Modifier.fillMaxWidth()) {
+        Row(Modifier.weight(1f)){
+            Quadrant(
+                title = stringResource(R.string.first_title),
+                message = stringResource(R.string.first_description),
+                backgroundColor = colorResource(R.color.quadrant_1_bg),
+                modifier = Modifier.weight(1f)
+            )
+            Quadrant(
+                title = stringResource(R.string.second_title),
+                message = stringResource(R.string.second_description),
+                backgroundColor = colorResource(R.color.quadrant_2_bg),
+                modifier = Modifier.weight(1f)
+            )
+        }
+        Row(Modifier.weight(1f)){
+            Quadrant(
+                title = stringResource(R.string.third_title),
+                message = stringResource(R.string.third_description),
+                backgroundColor = colorResource(R.color.quadrant_3_bg),
+                modifier = Modifier.weight(1f)
+            )
+            Quadrant(
+                title = stringResource(R.string.fourth_title),
+                message = stringResource(R.string.fourth_description),
+                backgroundColor = colorResource(R.color.quadrant_4_bg),
+                modifier = Modifier.weight(1f)
+            )
+        }
+    }
 }
 
 @Composable
@@ -55,8 +85,8 @@ fun Quadrant(title:String, message:String, backgroundColor: Color, modifier: Mod
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = modifier
             .fillMaxSize()
+            .background(color = backgroundColor)
             .padding(16.dp)
-            .background(color=backgroundColor)
     ) {
         Text(
             text = title,
@@ -64,16 +94,11 @@ fun Quadrant(title:String, message:String, backgroundColor: Color, modifier: Mod
             fontWeight = FontWeight.Bold
         )
         Text(
-            text=message,
+            text = message,
             textAlign = TextAlign.Justify
         )
     }
-
-
-
 }
-
-
 
 @Preview(showBackground = true)
 @Composable
