@@ -6,6 +6,7 @@ import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
@@ -15,8 +16,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ModifierLocalBeyondBoundsLayout
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.quadrants.ui.theme.QuadrantsTheme
@@ -31,11 +35,7 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ) {
-                    Quadrant(
-                        title = stringResource(R.string.first_title),
-                        message = stringResource(R.string.first_description),
-                        bacjgroundColor = colorResource(R.color.quadrant_1_bg)
-                    )
+                    QuadrantMain()
                 }
             }
         }
@@ -43,7 +43,12 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-fun Quadrant(title:String, message:String, bacjgroundColor: Color, modifier: Modifier = Modifier) {
+fun QuadrantMain(){
+
+}
+
+@Composable
+fun Quadrant(title:String, message:String, backgroundColor: Color, modifier: Modifier = Modifier) {
 
     Column(
         verticalArrangement = Arrangement.Center,
@@ -51,15 +56,20 @@ fun Quadrant(title:String, message:String, bacjgroundColor: Color, modifier: Mod
         modifier = modifier
             .fillMaxSize()
             .padding(16.dp)
-            .background(color=bacjgroundColor)
+            .background(color=backgroundColor)
     ) {
         Text(
             text = title,
+            modifier = Modifier.padding(bottom = 16.dp),
+            fontWeight = FontWeight.Bold
         )
         Text(
             text=message,
+            textAlign = TextAlign.Justify
         )
     }
+
+
 
 }
 
@@ -69,11 +79,6 @@ fun Quadrant(title:String, message:String, bacjgroundColor: Color, modifier: Mod
 @Composable
 fun QuadrantsPreview() {
     QuadrantsTheme {
-        Quadrant(
-
-            title = stringResource(R.string.first_title),
-            message = stringResource(R.string.first_description),
-            bacjgroundColor = colorResource(R.color.quadrant_1_bg)
-        )
+        QuadrantMain()
     }
 }
