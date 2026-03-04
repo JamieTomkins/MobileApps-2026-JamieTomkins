@@ -31,7 +31,11 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ) {
-                    //Quadrant()
+                    Quadrant(
+                        title = stringResource(R.string.first_title),
+                        message = stringResource(R.string.first_description),
+                        bacjgroundColor = colorResource(R.color.quadrant_1_bg)
+                    )
                 }
             }
         }
