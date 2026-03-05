@@ -12,9 +12,9 @@ the /images folder in the top-level repo.\
 
 ### Quadrants ###
 
-|   **First Part ${\color{green}-- todo}$**    |    **Extension ${\color{green}-- todo}$**    |
+|   **First Part ${\color{blue}-- Complete}$**    |    **Extension ${\color{green}-- todo}$**    |
 |:--------------------------------------------:|:--------------------------------------------:|
-| ![quadrant part 1](./images/placeholder.jpg) | ![quadrant part 2](./images/placeholder.jpg) |
+| ![quadrant part 1](./images/Quadrants_Jamie.jpg) | ![quadrant part 2](./images/placeholder.jpg) |
 
 ---
 ### Woof ###
@@ -33,18 +33,18 @@ the /images folder in the top-level repo.\
 
 ### Affirmations ###
 
-|     **First Part ${\color{green}-- todo}$**     |     **Extension ${\color{green}-- todo}$**      |
+|     **First Part ${\color{blue}-- Complete}$**     |     **Extension ${\color{green}-- todo}$**      |
 |:-----------------------------------------------:|:-----------------------------------------------:|
-| ![affirmation part 1](./images/placeholder.jpg) | ![affirmation part 2](./images/placeholder.jpg) |
+| ![affirmation part 1](./images/Affrimations_Jamie.jpg) | ![affirmation part 2](./images/placeholder.jpg) |
 
 
 ---
 
 ### Cupcake ###
 
-|    **First Part 1 ${\color{green}-- todo}$**    |    **First Part 2 ${\color{green}-- todo}$**     | **First Part 3 ${\color{green}-- todo}$**    |    **First Part 4 ${\color{green}-- todo}$**     |
+|    **First Part 1 ${\color{blue}-- Complete}$**    |    **First Part 2 ${\color{blue}-- Complete}$**     | **First Part 3 ${\color{blue}-- Complete}$**    |    **First Part 4 ${\color{blue}-- Complete}$**     |
 |:---------------------------------------------:|:---------------------------------------------:|:---------------------------------------------:|:---------------------------------------------:|
-| ![cupcake part 1 - 1](./images/placeholder.jpg) | ![cupcake part 1 - 2](./images/placeholder.jpg) | ![cupcake part 1 - 3](./images/placeholder.jpg) | ![cupcake part 1 - 4](./images/placeholder.jpg) |
+| ![cupcake part 1 - 1](./images/Cupcake_main.jpg) | ![cupcake part 1 - 2](./images/Cupcake_Choose.jpg) | ![cupcake part 1 - 3](./images/Cupcake_PickUp.jpg) | ![cupcake part 1 - 4](./images/Cupcake_Summary.jpg) |
 
 
 
