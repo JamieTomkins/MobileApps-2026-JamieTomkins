@@ -33,24 +33,33 @@ val Montserrat = FontFamily(
     Font(R.font.montserrat_bold, FontWeight.Bold)
 )
 
+val Cagliostro = FontFamily(
+    Font(R.font.cagliostro_regular)
+)
+
+
+val Ranchers = FontFamily(
+    Font(R.font.ranchers_regular)
+)
+
 val Typography = Typography(
     displayLarge = TextStyle(
-        fontFamily = AbrilFatface,
+        fontFamily = Cagliostro,
         fontWeight = FontWeight.Normal,
         fontSize = 36.sp
     ),
     displayMedium = TextStyle(
-        fontFamily = Montserrat,
+        fontFamily = Ranchers,
         fontWeight = FontWeight.Bold,
         fontSize = 20.sp
     ),
     labelSmall = TextStyle(
-        fontFamily = Montserrat,
+        fontFamily = Ranchers,
         fontWeight = FontWeight.Bold,
         fontSize = 14.sp
     ),
     bodyLarge = TextStyle(
-        fontFamily = Montserrat,
+        fontFamily = Ranchers,
         fontWeight = FontWeight.Normal,
         fontSize = 14.sp
     )
