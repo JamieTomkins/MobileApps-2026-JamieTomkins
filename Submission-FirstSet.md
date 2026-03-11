@@ -21,7 +21,7 @@ the /images folder in the top-level repo.\
 
 |    **First Part LIGHT ${\color{green}-- todo}$**    |    **First Part DARK ${\color{green}-- todo}$**     |
 |:---------------------------------------------:|:---------------------------------------------:|
-| ![woof part 1 - light](./images/Woof_Jamie.png) | ![woof part 1 - dark](./images/WoofDark.png) |
+| ![woof part 1 - light](./images/Woof_Jamie.png) | ![woof part 1 - dark](./images/WoofDark_Jamie.png) |
 
 
 
