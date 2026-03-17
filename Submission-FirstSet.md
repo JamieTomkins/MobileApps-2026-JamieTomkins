@@ -12,9 +12,9 @@ the /images folder in the top-level repo.\
 
 ### Quadrants ###
 
-|   **First Part ${\color{blue}-- Complete}$**    |    **Extension ${\color{green}-- todo}$**    |
+|   **First Part ${\color{blue}-- Complete}$**    |    **Extension ${\color{blue}-- Complete}$**    |
 |:--------------------------------------------:|:--------------------------------------------:|
-| ![quadrant part 1](./images/Quadrants_Jamie.png) | ![quadrant part 2](./images/placeholder.jpg) |
+| ![quadrant part 1](./images/Quadrants_Jamie.png) | ![quadrant part 2](./images/QuadrantExtention_Jamie.jpg) |
 
 ---
 ### Woof ###
@@ -27,7 +27,7 @@ the /images folder in the top-level repo.\
 
 |    **Extension LIGHT ${\color{blue}-- Complete}$**    |    **Extension DARK ${\color{blue}-- Complete}$**     |
 |:---------------------------------------------:|:---------------------------------------------:|
-| ![woof part 1 - light](./images/WoofExtention_Jamie.png) | ![woof part 1 - dark](./images/WoofDarkExtention_Jamie.png) |
+| ![woof part 1 - light](./images/WoofDarkExtention_Jamie.png) | ![woof part 1 - dark](./images/WoofExtention_Jamie.png) |
 
 ---
 
