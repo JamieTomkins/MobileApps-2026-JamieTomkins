@@ -33,7 +33,7 @@ the /images folder in the top-level repo.\
 
 ### Affirmations ###
 
-|     **First Part ${\color{blue}-- Complete}$**     |     **Extension ${\color{green}-- todo}$**      |
+|     **First Part ${\color{blue}-- Complete}$**     |     **Extension ${\color{blue}-- Complete}$**      |
 |:-----------------------------------------------:|:-----------------------------------------------:|
 | ![affirmation part 1](./images/Affrimations_Jamie.png) | ![affirmation part 2](./images/AffirmationEx.png) |
 
