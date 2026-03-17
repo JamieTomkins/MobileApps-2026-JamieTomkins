@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="150dp"
+    android:height="100dp"
+    android:viewportWidth="90"
+    android:viewportHeight="60">
+    <!-- Green top-left triangle -->
+    <path
+        android:fillColor="#1EB53A"
+        android:pathData="M0,0h90v60H0z" />
+    <!-- Blue bottom-right triangle -->
+    <path
+        android:fillColor="#00A3DD"
+        android:pathData="M0,60l90,-60V60H0z" />
+    <!-- Yellow stripe (bottom border) -->
+    <path
+        android:fillColor="#FCD116"
+        android:pathData="M0,60l18,0L90,12V0l-18,0L0,48z" />
+    <!-- Black stripe -->
+    <path
+        android:fillColor="#000000"
+        android:pathData="M0,60l12,0L90,8V0l-12,0L0,52z" />
+</vector>

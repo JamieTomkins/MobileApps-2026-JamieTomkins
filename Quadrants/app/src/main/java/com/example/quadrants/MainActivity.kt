@@ -3,6 +3,7 @@ package com.example.quadrants
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -17,7 +18,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.res.colorResource
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -48,28 +51,28 @@ fun QuadrantMain(){
     Column(Modifier.fillMaxWidth()) {
         Row(Modifier.weight(1f)){
             Quadrant(
+                imagePainter = painterResource(R.drawable.ireland_background),
                 title = stringResource(R.string.first_title),
-                message = stringResource(R.string.first_description),
                 backgroundColor = colorResource(R.color.quadrant_1_bg),
                 modifier = Modifier.weight(1f)
             )
             Quadrant(
+                imagePainter = painterResource(R.drawable.france_background),
                 title = stringResource(R.string.second_title),
-                message = stringResource(R.string.second_description),
                 backgroundColor = colorResource(R.color.quadrant_2_bg),
                 modifier = Modifier.weight(1f)
             )
         }
         Row(Modifier.weight(1f)){
             Quadrant(
+                imagePainter = painterResource(R.drawable.peru_background),
                 title = stringResource(R.string.third_title),
-                message = stringResource(R.string.third_description),
                 backgroundColor = colorResource(R.color.quadrant_3_bg),
                 modifier = Modifier.weight(1f)
             )
             Quadrant(
+                imagePainter = painterResource(R.drawable.tanzania_background),
                 title = stringResource(R.string.fourth_title),
-                message = stringResource(R.string.fourth_description),
                 backgroundColor = colorResource(R.color.quadrant_4_bg),
                 modifier = Modifier.weight(1f)
             )
@@ -78,7 +81,7 @@ fun QuadrantMain(){
 }
 
 @Composable
-fun Quadrant(title:String, message:String, backgroundColor: Color, modifier: Modifier = Modifier) {
+fun Quadrant(title:String, backgroundColor: Color, imagePainter: Painter, modifier: Modifier = Modifier) {
 
     Column(
         verticalArrangement = Arrangement.Center,
@@ -88,14 +91,15 @@ fun Quadrant(title:String, message:String, backgroundColor: Color, modifier: Mod
             .background(color = backgroundColor)
             .padding(16.dp)
     ) {
+        Image(
+            painter = imagePainter,
+            contentDescription = title,
+            modifier = Modifier.padding(bottom = 16.dp)
+        )
         Text(
             text = title,
             modifier = Modifier.padding(bottom = 16.dp),
             fontWeight = FontWeight.Bold
-        )
-        Text(
-            text = message,
-            textAlign = TextAlign.Justify
         )
     }
 }
