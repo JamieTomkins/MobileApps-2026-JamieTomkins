@@ -32,6 +32,12 @@ private const val PRICE_PER_CUPCAKE = 2.00
 /** Additional cost for same day pickup of an order */
 private const val PRICE_FOR_SAME_DAY_PICKUP = 3.00
 
+/** Additional cost for cherry topping per cupcake */
+private const val PRICE_CHERRY_TOPPING = 0.30
+
+/** Additional cost for sprinkles per cupcake */
+private const val PRICE_SPRINKLES_TOPPING = 0.50
+
 /**
  * [OrderViewModel] holds information about a cupcake order in terms of quantity, flavor, and
  * pickup date. It also knows how to calculate the total price based on these order details.
@@ -67,6 +73,18 @@ class OrderViewModel : ViewModel() {
     }
 
     /**
+     * Set the [desiredTopping] of cupcakes for this order's state and update the price
+     */
+    fun setTopping(desiredTopping: String) {
+        _uiState.update { currentState ->
+            currentState.copy(
+                topping = desiredTopping,
+                price = calculatePrice(topping = desiredTopping)
+            )
+        }
+    }
+
+    /**
      * Set the [pickupDate] for this order's state and update the price
      */
     fun setDate(pickupDate: String) {
@@ -90,9 +108,21 @@ class OrderViewModel : ViewModel() {
      */
     private fun calculatePrice(
         quantity: Int = _uiState.value.quantity,
+        topping: String = _uiState.value.topping,
         pickupDate: String = _uiState.value.date
     ): String {
         var calculatedPrice = quantity * PRICE_PER_CUPCAKE
+        
+        // Use contains to match toppings since the strings now include price descriptions
+        if (topping.isNotEmpty() && !topping.startsWith("Plain", ignoreCase = true)) {
+            val surcharge = if (topping.contains("Sprinkles", ignoreCase = true)) {
+                PRICE_SPRINKLES_TOPPING
+            } else {
+                PRICE_CHERRY_TOPPING
+            }
+            calculatedPrice += quantity * surcharge
+        }
+
         // If the user selected the first option (today) for pickup, add the surcharge
         if (pickupOptions()[0] == pickupDate) {
             calculatedPrice += PRICE_FOR_SAME_DAY_PICKUP

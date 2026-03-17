@@ -50,6 +50,7 @@ import com.example.cupcake.data.DataSource
 import com.example.cupcake.ui.OrderSummaryScreen
 import com.example.cupcake.ui.SelectOptionScreen
 import com.example.cupcake.ui.StartOrderScreen
+import com.example.cupcake.ui.ChooseToppingScreen
 import javax.security.auth.Subject
 
 /**
@@ -59,6 +60,7 @@ import javax.security.auth.Subject
 enum class CupcakeScreen(@StringRes val title: Int) {
     Start(title = R.string.app_name),
     Flavor(title = R.string.choose_flavor),
+    Topping(title = R.string.choose_topping),
     Pickup(title = R.string.choose_pickup_date),
     Summary(title = R.string.order_summary)
 }
@@ -132,10 +134,22 @@ fun CupcakeApp(
                 val context = LocalContext.current
                 SelectOptionScreen(
                     subtotal = uiState.price,
-                    onNextButtonClicked = {navController.navigate(CupcakeScreen.Pickup.name) },
+                    onNextButtonClicked = {navController.navigate(CupcakeScreen.Topping.name) },
                     onCancelButtonClicked = { cancelOrderAndNavigateToStart(viewModel, navController)},
                     options = DataSource.flavors.map { id -> context.resources.getString(id) },
                     onSelectionChanged = { viewModel.setFlavor(it) },
+                    modifier = Modifier.fillMaxHeight()
+                )
+            }
+
+            composable(route = CupcakeScreen.Topping.name) {
+                val context = LocalContext.current
+                SelectOptionScreen(
+                    subtotal = uiState.price,
+                    onNextButtonClicked = {navController.navigate(CupcakeScreen.Pickup.name) },
+                    onCancelButtonClicked = { cancelOrderAndNavigateToStart(viewModel, navController)},
+                    options = DataSource.toppings.map { id -> context.resources.getString(id) },
+                    onSelectionChanged = { viewModel.setTopping(it) },
                     modifier = Modifier.fillMaxHeight()
                 )
             }

@@ -16,7 +16,7 @@
 package com.example.cupcake.data
 
 /**
- * Data class that represents the current UI state in terms of [quantity], [flavor],
+ * Data class that represents the current UI state in terms of [quantity], [flavor], [topping],
  * [dateOptions], selected pickup [date] and [price]
  */
 data class OrderUiState(
@@ -24,6 +24,8 @@ data class OrderUiState(
     val quantity: Int = 0,
     /** Flavor of the cupcakes in the order (such as "Chocolate", "Vanilla", etc..) */
     val flavor: String = "",
+    /** Topping of the cupcakes in the order (such as "Sprinkles", "Peanuts", etc..) */
+    val topping: String = "",
     /** Selected date for pickup (such as "Jan 1") */
     val date: String = "",
     /** Total price for the order */
