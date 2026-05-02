@@ -29,14 +29,22 @@ PLEASE COMMIT TO THE MAIN BRANCH
 
 # REFLECTIVE REPORT
 
-(As a guide, Indicative Content - lifecycle, activity, declarative UI (Compose), LazyLists, Serialization, ROOM, Recomposition, Orientation Changes, ViewModel, Design Patterns - please add to this list as appropriate 🙂 )
+## Part 1 - Architecture & Initalization
 
-Please format with appropriate markdown syntax - the choice of how to present it is up to you, suggestions are; long report, by feature, as a diary, by reference to commit points.
+### Dependencies 
+To aid in matching the applications requirements, several libraries were added into the build.gradle.kts file:
+**Kotlinx Serialization**: Necessary for parsing the provided JSON question banks into Kotlin Data Objects. (Kotlin, 2020) 
+**Jetpack Compose Navigation**: Selected to manage the UI state, allowing better transitions between the topic list and the quiz screens. (Android, Febuary 2021) 
+**Lifecycle ViewModel**: Ensuring data persistence during configuration changes (Android, June 2021)
 
-Code snippets and screenshots are encouraged to support your explanation
+```kotlin
+implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.10.0")
+implementation("androidx.navigation:navigation-compose:2.9.8")
+implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0") 
+```
 
-Remember to include how AI has supported your development and understanding if applicable
 
-Please limit the wordcount to a maximum of 3000 words
-
-Include a bibliography if appropriate - this is excluded from a word count
+## Bibliography
+Kotlin (October, 2020) Kotlinx.Serialization [Online]. Avaliable from <https://github.com/kotlin/kotlinx.serialization>
+Android (Febuary, 2021) androidx.navigation [Online]. Avaliable from: <https://developer.android.com/develop/ui/compose/navigation>
+Android (June, 2021) androidx.lifecycle [Online]. Avaliable from: <https://developer.android.com/jetpack/androidx/releases/lifecycle>
