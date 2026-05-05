@@ -27,6 +27,7 @@ import kotlinx.serialization.json.Json
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.runtime.LaunchedEffect
 
 class MainActivity : ComponentActivity() {
 
@@ -47,6 +48,15 @@ fun studentApplication(viewModel: QuizViewModel){
     val navController = rememberNavController()
     val context = LocalContext.current
 
+    if (viewModel.isQuizFinished) {
+        LaunchedEffect(Unit) {
+            navController.navigate("score_screen") {
+                // This clears the quiz from the backstack so "Back" doesn't go to question 10
+                popUpTo("topic_list")
+            }
+        }
+    }
+
     NavHost(navController = navController, startDestination = "topic_list"){
         composable("topic_list"){
             TopicListScreen(
@@ -65,6 +75,18 @@ fun studentApplication(viewModel: QuizViewModel){
             QuizScreen(
                 viewModel = viewModel,
                 onBack = { navController.popBackStack() }
+            )
+        }
+
+        composable("score_screen") {
+            ScoreScreen(
+                score = viewModel.score,
+                onRestart = {
+                    viewModel.isQuizFinished = false // Reset state
+                    navController.navigate("topic_list") {
+                        popUpTo("topic_list") { inclusive = true }
+                    }
+                }
             )
         }
     }
@@ -116,6 +138,32 @@ fun QuizScreen(viewModel: QuizViewModel, onBack: () -> Unit) {
                     progress = { (viewModel.currentIndex + 1) / 10f },
                     modifier = Modifier.fillMaxWidth()
                 )
+            }
+        }
+    }
+}
+
+@Composable
+fun ScoreScreen(score: Int, onRestart: () -> Unit) {
+    Box(
+        modifier = Modifier.fillMaxSize(),
+        contentAlignment = Alignment.Center
+    ) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(
+                text = "Quiz Complete!",
+                style = MaterialTheme.typography.headlineMedium,
+                fontWeight = FontWeight.Bold
+            )
+            Spacer(modifier = Modifier.height(8.dp))
+            Text(
+                text = "You scored $score / 10",
+                style = MaterialTheme.typography.displayMedium,
+                color = MaterialTheme.colorScheme.primary
+            )
+            Spacer(modifier = Modifier.height(32.dp))
+            Button(onClick = onRestart) {
+                Text("Return to Topics")
             }
         }
     }
@@ -189,6 +237,8 @@ fun loadQuestions(context: Context, topic: String): List<Question> {
         android.util.Log.e("QUIZ_ERROR", "Error loading questions: $fileName", e)
         emptyList() // Return empty list on failure
     }
+
+
 }
 
 
