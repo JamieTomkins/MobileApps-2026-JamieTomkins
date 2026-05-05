@@ -25,14 +25,18 @@ class QuizViewModel : ViewModel() {
 
     // submit the answer and move to the next question
     fun submitAnswer(selectedIndex: Int) {
-        if (selectedIndex == currentQuestions[currentIndex].correctAnswerIndex) {
-            score++
-        }
+        val currentQuestion = currentQuestions.getOrNull(currentIndex)
 
-        if (currentIndex < currentQuestions.size - 1) {
-            currentIndex++
-        } else {
-            isQuizFinished = true
+        currentQuestion?.let { question ->
+            if (selectedIndex == question.correctAnswerIndex) {
+                score++
+            }
+
+            if (currentIndex < currentQuestions.size - 1) {
+                currentIndex++
+            } else {
+                isQuizFinished = true
+            }
         }
     }
 }
