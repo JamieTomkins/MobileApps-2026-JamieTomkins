@@ -62,21 +62,61 @@ fun studentApplication(viewModel: QuizViewModel){
             )
         }
         composable("quiz_page"){
-            QuizPlaceHolderScreen(viewModel)
+            QuizScreen(
+                viewModel = viewModel,
+                onBack = { navController.popBackStack() }
+            )
         }
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun QuizPlaceHolderScreen(viewModel: QuizViewModel) {
-    Scaffold { paddingValues ->
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(paddingValues),
-            contentAlignment = Alignment.Center
-        ) {
-            Text(text = "Loaded ${viewModel.currentQuestions.size} questions")
+fun QuizScreen(viewModel: QuizViewModel, onBack: () -> Unit) {
+    val currentQuestion = viewModel.currentQuestions.getOrNull(viewModel.currentIndex)
+
+    Scaffold(
+        topBar = {
+            CenterAlignedTopAppBar(
+                title = { Text("Question ${viewModel.currentIndex + 1} / 10") }
+            )
+        }
+    ) { padding ->
+        currentQuestion?.let { question ->
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(padding)
+                    .padding(24.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center
+            ) {
+                Text(
+                    text = question.questionText,
+                    style = MaterialTheme.typography.headlineSmall,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.padding(bottom = 24.dp)
+                )
+
+                // Generate buttons for options
+                question.options.forEachIndexed { index, option ->
+                    Button(
+                        onClick = { viewModel.submitAnswer(index) },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(vertical = 4.dp)
+                    ) {
+                        Text(text = option)
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(24.dp))
+
+                LinearProgressIndicator(
+                    progress = { (viewModel.currentIndex + 1) / 10f },
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
         }
     }
 }
