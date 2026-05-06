@@ -191,7 +191,7 @@ Throughout the production, Gemini Google(2023), was used to fix issues and refac
 
 ## Bibliography
 
-Kotlin (October, 2020) Kotlinx.Serialization [Online]. Avaliable from <https://github.com/kotlin/kotlinx.serialization>
-Android (Febuary, 2021) androidx.navigation [Online]. Avaliable from: <https://developer.android.com/develop/ui/compose/navigation>
-Android (June, 2021) androidx.lifecycle [Online]. Avaliable from: <https://developer.android.com/jetpack/androidx/releases/lifecycle>
-Google (December, 2023) Gemini [Online]. Avaliable from: <https://gemini.google.com/>
+Kotlin (October, 2020) Kotlinx.Serialization [Online]. Avaliable from <https://github.com/kotlin/kotlinx.serialization>  
+Android (Febuary, 2021) androidx.navigation [Online]. Avaliable from: <https://developer.android.com/develop/ui/compose/navigation>  
+Android (June, 2021) androidx.lifecycle [Online]. Avaliable from: <https://developer.android.com/jetpack/androidx/releases/lifecycle>  
+Google (December, 2023) Gemini [Online]. Avaliable from: <https://gemini.google.com/>  
