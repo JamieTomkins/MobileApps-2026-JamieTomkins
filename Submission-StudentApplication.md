@@ -2,7 +2,6 @@
 ---
 
 ### Student Application ###
-(Please note that all these screens are not required - please add/remove as applicable)
 
 |   **Toic Select Screen ${\color{blue}-- Complete}$**   |   **Compose Quiz Screen ${\color{blue}-- Complete}$**    | **Acttivities Quiz Screen ${\color{blue}-- Complete}$**   |
 |:-------------------------------------------:|:-------------------------------------------:|:-------------------------------------------:|
@@ -28,6 +27,9 @@ To aid in matching the applications requirements, several libraries were added i
 **Kotlinx Serialization**: Necessary for parsing the provided JSON question banks into Kotlin Data Objects. (Kotlin, 2020) 
 **Jetpack Compose Navigation**: Selected to manage the UI state, allowing better transitions between the topic list and the quiz screens. (Android, Febuary 2021) 
 **Lifecycle ViewModel**: Ensuring data persistence during configuration changes (Android, June 2021)
+
+**AI Note**
+AI was used to establish which dependencies were best and necessary. 
 
 ```kotlin
 implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.10.0")
@@ -171,6 +173,9 @@ question.options.forEachIndexed { index, option ->
 
 To maintain good practice for Android app development, all previously hardcoded strings and colors were replaced with values stored in the res/values XML files. This allowed for easier UI maintainance, a consistent theme and possible features such as multi-language support without having to change each hard coded value in the MainActivity.kt
 
+**AI Note**
+AI was used here to automatically replace all hardcoded implementations with the XML values
+
 ##### 4.3 Score Screen and Back Navigation
 
 A score screen was added to allow the user to see their final results from the quiz, to do this a ScoreScreen function was defined. A critical aspect of this implementation was back stack managemnt. When the quiz is finished, the application uses `popUpTo("topic_list")` within the navhost. This clears the individual question states from the navigation history, preventing the user from loading into a completed quiz and ensuring a clean transition back to the home menu.
@@ -181,8 +186,12 @@ navController.navigate("score_screen") {
 }
 ```
 
+##### AI Usage
+Throughout the production, Gemini Google(2023), was used to fix issues and refactor functions.
+
 ## Bibliography
 
 Kotlin (October, 2020) Kotlinx.Serialization [Online]. Avaliable from <https://github.com/kotlin/kotlinx.serialization>
 Android (Febuary, 2021) androidx.navigation [Online]. Avaliable from: <https://developer.android.com/develop/ui/compose/navigation>
 Android (June, 2021) androidx.lifecycle [Online]. Avaliable from: <https://developer.android.com/jetpack/androidx/releases/lifecycle>
+Google (December, 2023) Gemini [Online]. Avaliable from: <https://gemini.google.com/>
