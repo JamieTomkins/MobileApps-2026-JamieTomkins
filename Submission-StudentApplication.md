@@ -1,28 +1,17 @@
 # Programming Portfolio - Student Application
-
-
-*Please complete this document to confirm the work that has been done. You will also add your reflective report in the space provided*
-
-Please replace ${\color{green}-- todo}$ with ${\color{blue}-- completed}$ once done.
-
-Include an appropriate screenshot from your application to confirm completion. Screenshots should be added to 
-the /images folder in the top-level repo.
-
-PLEASE COMMIT TO THE MAIN BRANCH
-
 ---
 
 ### Student Application ###
 (Please note that all these screens are not required - please add/remove as applicable)
 
-|   **Application Screen 1 ${\color{green}-- todo}$**   |   **Application Screen 2 ${\color{green}-- todo}$**    | **Application Screen 3 ${\color{green}-- todo}$**   |
+|   **Toic Select Screen ${\color{blue}-- Complete}$**   |   **Compose Quiz Screen ${\color{blue}-- Complete}$**    | **Acttivities Quiz Screen ${\color{blue}-- Complete}$**   |
 |:-------------------------------------------:|:-------------------------------------------:|:-------------------------------------------:|
-| ![application part 1](./images/placeholder.jpg) | ![application part 2](./images/placeholder.jpg) |  ![application part 3](./images/placeholder.jpg) |
+| ![application part 1](./images/Topics_StudentApp.png) | ![application part 2](./images/Compose_StudentApp.png) |  ![application part 3](./images/Activities_StudentApp.png) |
 
 
-|   **Application Screen 4 ${\color{green}-- todo}$** |   **Application Screen 5 ${\color{green}-- todo}$**   |   **Application Screen 6 ${\color{green}-- todo}$**    |
+|   **Kotlin Quiz Screen ${\color{blue}-- complete}$** |   **ViewModel and Room Quiz Screen ${\color{blue}-- complete}$**   |   **Summary Screen ${\color{blue}-- Complete}$**    |
 |:-------------------------------------------:|:-------------------------------------------:|:-------------------------------------------:|
-| ![application part 4](./images/placeholder.jpg) | ![application part 5](./images/placeholder.jpg) | ![application part 6](./images/placeholder.jpg) |
+| ![application part 4](./images/Kotlin_StudentApp.png) | ![application part 5](./images/ViewModel_StudentApp.png) | ![application part 6](./images/Summary_StudentApp.png) |
 
 
 ---
